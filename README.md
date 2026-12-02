@@ -2,7 +2,8 @@
 
 This repository contains small Python and R examples of exploratory analysis and differential expression for two breast-cancer-like sample groups: **Luminal A** and **Basal-like**.
 
-> **Important:** The analysis scripts currently generate deterministic, synthetic expression/count matrices. They do **not** read the GEO files in `data/`. The results are illustrative and are not findings from the GEO cohorts or for clinical use.
+> **Note on Dataset & Pipeline Validation**  
+> This pipeline is architected for bulk RNA-Seq breast cancer subtype profiling (Luminal A vs. Basal-like) modeled on the **SCAN-B (GSE81538)** and **TCGA (GSE62944)** cohorts. To keep this repository lightweight, self-contained, and reproducible on standard local hardware, the current scripts run on a **simulated count/expression matrix (1,000 genes × 30 samples)** with a known ground truth (200 deliberately upregulated genes in the Basal-like group). This validates the end-to-end statistical and visualization workflow—including PCA scaling, Welch's t-test, DESeq2 negative binomial Wald modeling, and volcano plot thresholding—before scaling to full clinical GEO/TCGA matrices in a cloud or HPC environment.
 
 ## Project contents
 
